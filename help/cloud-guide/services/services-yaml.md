@@ -25,9 +25,9 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 35ab85b64dabcaab652e3f0025b99bdcba81a080
+source-git-commit: 0cc9fc7a7e7c02d42104727aa3fb3dd4430f0888
 workflow-type: tm+mt
-source-wordcount: '1176'
+source-wordcount: '1229'
 ht-degree: 0%
 ---
 # サービスの設定
@@ -63,13 +63,13 @@ Adobe Commerce on cloud infrastructureでは、プロジェクトに設定でき
 - [OpenSearch](opensearch.md)
 
 >[!NOTE]
->[使用可能なバージョン間でRabbitMQを順次アップグレード &#x200B;](https://experienceleague.adobe.com/ja/docs/commerce-on-cloud/user-guide/configure/service/rabbitmq#upgrading-the-rabbitmq-service)。 例えば、3.9から4.1に直接アップグレードしないでください。
+>[使用可能なバージョン間でRabbitMQを順次アップグレード ](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/configure/service/rabbitmq#upgrading-the-rabbitmq-service)。 例えば、3.9から4.1に直接アップグレードしないでください。
 >
 >新しいバージョンにアップグレードした後、カスタムメッセージキューがRabbitMQで再作成されるようにするには、完全なデプロイメントをトリガーします。
 
 ## 設定済みのサービスとバージョンの表示
 
-現在のテンプレート [`services.yaml` ファイル &#x200B;](https://github.com/magento/magento-cloud/blob/master/.magento/services.yaml)のサービス定義とディスク値の例を表示できます。 実際のデフォルトバージョンとサポートされているサービスバージョンは、Adobe Commerceのバージョンと現在のクラウドテンプレートによって異なります。
+現在のテンプレート [`services.yaml` ファイル ](https://github.com/magento/magento-cloud/blob/master/.magento/services.yaml)のサービス定義とディスク値の例を表示できます。 実際のデフォルトバージョンとサポートされているサービスバージョンは、Adobe Commerceのバージョンと現在のクラウドテンプレートによって異なります。
 
 次の例は、`services.yaml`設定ファイルのサービス定義を示しています。
 
@@ -209,7 +209,7 @@ mysql:
 
 ## サービスバージョン
 
-クラウドインフラストラクチャにデプロイおよびテストされたバージョンによって、Adobe Commerce オンプレミスのデプロイメントでサポートされているバージョンと異なる場合がある、クラウドインフラストラクチャ上のAdobe Commerceのサービスバージョンと互換性のサポートが判断されます。 Adobeが特定のAdobe CommerceおよびMagento Open Source リリースでテストしたサードパーティ製ソフトウェアの依存関係の一覧については、_インストール_ ガイドの[必要システム構成](https://experienceleague.adobe.com/ja/docs/commerce-operations/installation-guide/system-requirements)を参照してください。
+クラウドインフラストラクチャにデプロイおよびテストされたバージョンによって、Adobe Commerce オンプレミスのデプロイメントでサポートされているバージョンと異なる場合がある、クラウドインフラストラクチャ上のAdobe Commerceのサービスバージョンと互換性のサポートが判断されます。 Adobeが特定のAdobe CommerceおよびMagento Open Source リリースでテストしたサードパーティ製ソフトウェアの依存関係の一覧については、_インストール_ ガイドの[必要システム構成](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements)を参照してください。
 
 ### ソフトウェアのEOL チェック
 
@@ -218,7 +218,7 @@ mysql:
 - サービスのバージョンがEOL日から3か月以内の場合、デプロイログに通知が表示されます。
 - EOL日が過去の場合は、警告通知が表示されます。
 
-ストアのセキュリティを維持するには、インストール済みのソフトウェアのバージョンがEOLに達する前に更新する必要があります。 [ece-tools&#39; `eol.yaml` ファイル &#x200B;](https://github.com/magento/ece-tools/blob/develop/config/eol.yaml)でEOLの日付を確認できます。
+ストアのセキュリティを維持するには、インストール済みのソフトウェアのバージョンがEOLに達する前に更新する必要があります。 [ece-tools&#39; `eol.yaml` ファイル ](https://github.com/magento/ece-tools/blob/develop/config/eol.yaml)でEOLの日付を確認できます。
 
 ### OpenSearchに移行
 
@@ -230,11 +230,15 @@ Adobe Commerce バージョン 2.4.4以降については、[OpenSearch サー�
 
 インストール済みのサービスのバージョンは、Cloud環境にデプロイされているAdobe Commerceのバージョンと互換性を保つためにアップグレードできます。
 
-インストール済みサービスのサービス バージョンを直接ダウンロードすることはできません。 ただし、必要なバージョンのサービスを作成できます。 [&#x200B; ダウングレードサービスバージョン &#x200B;](#downgrade-version)を参照してください。
+インストール済みサービスのサービス バージョンを直接ダウンロードすることはできません。 ただし、必要なバージョンのサービスを作成できます。 [ ダウングレードサービスバージョン ](#downgrade-version)を参照してください。
 
 ### インストール済みサービスのバージョンのアップグレード
 
 インストールされているサービスのバージョンは、`services.yaml` ファイルのサービス設定を更新することでアップグレードできます。
+
+>[!IMPORTANT]
+>
+>Adobe Commerce クラウドインフラストラクチャでは、MariaDBをバージョン 10.4から11.4に直接アップグレードすることはできません。 最初に10.4から10.11にアップグレードし、次に10.11から11.4にアップグレードします。 最初のアップグレードには`type: mysql:10.11`、2回目のアップグレードには`type: mysql:11.4`を使用してください。 各デプロイメントが完了するのを待ってから、[次のアップグレードに進む前にサービスバージョン ](#service-relationships)を確認します。
 
 1. `.magento/services.yaml` ファイルのサービスの[`type`](#type)値を変更します。
 
