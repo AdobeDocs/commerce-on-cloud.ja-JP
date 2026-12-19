@@ -25,9 +25,9 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 35ab85b64dabcaab652e3f0025b99bdcba81a080
+source-git-commit: 0cc9fc7a7e7c02d42104727aa3fb3dd4430f0888
 workflow-type: tm+mt
-source-wordcount: '1176'
+source-wordcount: '1229'
 ht-degree: 0%
 ---
 # サービスの設定
@@ -235,6 +235,10 @@ Adobe Commerce バージョン 2.4.4以降については、[OpenSearch サー�
 ### インストール済みサービスのバージョンのアップグレード
 
 インストールされているサービスのバージョンは、`services.yaml` ファイルのサービス設定を更新することでアップグレードできます。
+
+>[!IMPORTANT]
+>
+>Adobe Commerce クラウドインフラストラクチャでは、MariaDBをバージョン 10.4から11.4に直接アップグレードすることはできません。 最初に10.4から10.11にアップグレードし、次に10.11から11.4にアップグレードします。 最初のアップグレードには`type: mysql:10.11`、2回目のアップグレードには`type: mysql:11.4`を使用してください。 各デプロイメントが完了するのを待ってから、[次のアップグレードに進む前にサービスバージョン &#x200B;](#service-relationships)を確認します。
 
 1. `.magento/services.yaml` ファイルのサービスの[`type`](#type)値を変更します。
 
