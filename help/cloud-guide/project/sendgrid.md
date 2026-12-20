@@ -48,13 +48,13 @@ SendGrid SMTP プロキシは、受信メールを受信するための汎用メ
 
 Cloud Consoleまたはコマンドラインから、各環境の送信メールを有効または無効にできます。
 
-デフォルトでは、Pro実稼動環境とステージング環境で送信メールが有効になっています。 ただし、[ コマンドライン ](outgoing-emails.md#enable-emails-in-the-cli)または[Cloud Console](outgoing-emails.md#enable-emails-in-the-cloud-console)を使用して`enable_smtp` プロパティを設定するまで、[!UICONTROL Outgoing emails]は環境設定で無効に表示される場合があります。 統合環境とステージング環境で送信メールを有効にして、Cloud プロジェクトユーザーに2要素認証を送信したり、パスワードリセットのメールを送信したりできます。 [ テスト用メールの設定](outgoing-emails.md)を参照してください。
+デフォルトでは、Pro実稼動環境とステージング環境で送信メールが有効になっています。 ただし、[&#x200B; コマンドライン &#x200B;](outgoing-emails.md#enable-emails-in-the-cli)または[Cloud Console](outgoing-emails.md#enable-emails-in-the-cloud-console)を使用して`enable_smtp` プロパティを設定するまで、[!UICONTROL Outgoing emails]は環境設定で無効に表示される場合があります。 統合環境とステージング環境で送信メールを有効にして、Cloud プロジェクトユーザーに2要素認証を送信したり、パスワードリセットのメールを送信したりできます。 [&#x200B; テスト用メールの設定](outgoing-emails.md)を参照してください。
 
-Pro実稼動環境またはステージング環境で送信メールを無効にするか、再度有効にする必要がある場合は、[Adobe Commerce サポートチケット ](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide)を送信できます。
+Pro実稼動環境またはステージング環境で送信メールを無効にするか、再度有効にする必要がある場合は、[Adobe Commerce サポートチケット &#x200B;](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide)を送信できます。
 
 >[!TIP]
 >
->[ コマンドライン ](outgoing-emails.md#enable-emails-in-the-cli)によって[!UICONTROL enable_smtp] プロパティ値を更新すると、[Cloud Console](outgoing-emails.md#enable-emails-in-the-cloud-console)でこの環境の[!UICONTROL Enable outgoing emails]設定値も変更されます。
+>[&#x200B; コマンドライン &#x200B;](outgoing-emails.md#enable-emails-in-the-cli)によって[!UICONTROL enable_smtp] プロパティ値を更新すると、[Cloud Console](outgoing-emails.md#enable-emails-in-the-cloud-console)でこの環境の[!UICONTROL Enable outgoing emails]設定値も変更されます。
 
 ## SendGrid ダッシュボード
 
@@ -74,7 +74,7 @@ Pro実稼動環境またはステージング環境で送信メールを無効�
 >
 >ご自身のSendGrid アカウントを使用する場合は、Adobe サポートを通じてではなく、SendGridを通じて個別に管理し、問題を直接処理する必要があります。
 >
->独自のSendGrid サービスを有効にしたり、既存のAPI キーを更新したりするには、[Adobe Commerce サポートチケット ](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)を送信し、SendGrid アカウントのAPI キーを含めてください。
+>独自のSendGrid サービスを有効にしたり、既存のAPI キーを更新したりするには、[Adobe Commerce サポートチケット &#x200B;](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)を送信し、SendGrid アカウントのAPI キーを含めてください。
 
 ## DomainKeys Identified Mail （DKIM）
 
@@ -86,7 +86,7 @@ DKIMは、インターネットサービスプロバイダー（ISP）が、フ�
 >
 >このため、スターター環境から送信されたトランザクションメールは、完全に認証できないため、スパムとしてマークされる可能性が高くなります。  Pro環境では、DKIMを有効にすると送信ドメインが認証されるため、メールの配信品質が大幅に向上し、メッセージがスパムとしてフィルタリングされる可能性が低くなります。
 >
->メッセージ配信率を向上させるには、StarterからProにアップグレードするか、独自のSMTP サーバーまたはメール配信サービスプロバイダーを使用します。 _管理者システムガイド_&#x200B;の「[ メール接続の設定](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/communications/email-communications)」を参照してください。
+>メッセージ配信率を向上させるには、StarterからProにアップグレードするか、独自のSMTP サーバーまたはメール配信サービスプロバイダーを使用します。 _管理者システムガイド_&#x200B;の「[&#x200B; メール接続の設定](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/communications/email-communications)」を参照してください。
 
 ### 送信者とドメインの認証
 
@@ -94,11 +94,11 @@ SendGridがPro実稼動環境またはステージング環境からトランザ
 
 >[!TIP]
 >
->**[!UICONTROLSストア電子メールアドレス]**&#x200B;を&#x200B;**[!UICONTROL Stores > Configuration > General > Store Email Addresses]**&#x200B;の適切なドメインで設定していることを確認してください。 ドメイン認証は、送信者の電子メールアドレスに対して実行されます。 デフォルト設定（`example.com`）が設定されている場合、Sendgridは`example.com`からのメールをブロックします。
+>**[!UICONTROL Sストア電子メールアドレス]**&#x200B;を&#x200B;**[!UICONTROL Stores > Configuration > General > Store Email Addresses]**&#x200B;の適切なドメインで設定していることを確認してください。 ドメイン認証は、送信者の電子メールアドレスに対して実行されます。 デフォルト設定（`example.com`）が設定されている場合、Sendgridは`example.com`からのメールをブロックします。
 
 **ドメイン認証を有効にするには**:
 
-1. 特定のドメイン（**Pro ステージング環境および実稼動環境のみ**）に対してDKIMの有効化をリクエストするには、[ サポートチケット ](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)を送信します。
+1. 特定のドメイン（**Pro ステージング環境および実稼動環境のみ**）に対してDKIMの有効化をリクエストするには、[&#x200B; サポートチケット &#x200B;](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)を送信します。
 1. 次に、サポートチケットで提供された`TXT`および`CNAME`件のレコードを使用して、DNS設定を更新します。
 
 **アカウント ID**&#x200B;の`TXT` レコードの例：
@@ -149,7 +149,7 @@ dig CNAME s2._domainkey.domain_name
 
 トランザクションメールのしきい値とは、特定の期間内にPro環境から送信できるトランザクションメールメッセージの数を指します。例えば、実稼動以外の環境では、1か月あたり12,000通のメールが送信されます。 しきい値は、迷惑メールの送信や、電子メールのレピュテーションが損なわれる可能性から保護するように設計されています。
 
-メール送信のレピュテーションスコアが95%以上であれば、実稼動環境で送信できるメールの数に制限はありません。 バウンスまたは拒否された電子メールの数、およびDNS ベースのスパムレジストリが潜在的なスパムソースとしてドメインにフラグを立てたかどうかがスコアに影響します。 _Commerce サポート ナレッジベース_&#x200B;の「](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-25701) Adobe CommerceでSendGrid クレジットを超えた場合に送信されない電子メール」を参照してください。[
+メール送信のレピュテーションスコアが95%以上であれば、実稼動環境で送信できるメールの数に制限はありません。 バウンスまたは拒否された電子メールの数、およびDNS ベースのスパムレジストリが潜在的なスパムソースとしてドメインにフラグを立てたかどうかがスコアに影響します。 _Commerce サポート ナレッジベース_&#x200B;の「[&#128279;](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-25701) Adobe CommerceでSendGrid クレジットを超えた場合に送信されない電子メール」を参照してください。
 
 各web ノードは、そのノードから送信されたメールのみを独自の`/var/log/mail.log` ファイルに書き込みます。 ファイルはノード間で集計されないため、New Relicに書き出すことができません。そのため、各web ノードで`mail.log` ファイルを直接確認する必要があります。
 
@@ -167,7 +167,7 @@ dig CNAME s2._domainkey.domain_name
 
 1. 各web ノードで、`/var/log/mail.log` ファイルで`authentication failed : Maximum credits exceeded` エントリを確認します。
 
-   `authentication failed`件のログエントリが表示され、電子メールの送信レピュテーションスコアが95%以上の場合、[Adobe Commerce サポートチケット ](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#support-case)を送信してクレジット割り当ての引き上げをリクエストします。
+   `authentication failed`件のログエントリが表示され、電子メールの送信レピュテーションスコアが95%以上の場合、[Adobe Commerce サポートチケット &#x200B;](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#support-case)を送信してクレジット割り当ての引き上げをリクエストします。
 
 >[!IMPORTANT]
 >

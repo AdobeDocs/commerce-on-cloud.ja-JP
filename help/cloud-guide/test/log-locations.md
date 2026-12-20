@@ -29,7 +29,7 @@ ht-degree: 0%
 ---
 # ログの表示と管理
 
-クラウドインフラストラクチャプロジェクト上のAdobe Commerceのログは、[ フックのビルドとデプロイ ](../application/hooks-property.md)、クラウドサービス、Adobe Commerce アプリケーションに関する問題のトラブルシューティングに役立ちます。
+クラウドインフラストラクチャプロジェクト上のAdobe Commerceのログは、[&#x200B; フックのビルドとデプロイ &#x200B;](../application/hooks-property.md)、クラウドサービス、Adobe Commerce アプリケーションに関する問題のトラブルシューティングに役立ちます。
 
 ファイルシステム、[!DNL Cloud Console]および`magento-cloud` CLIからログを表示できます。
 
@@ -57,7 +57,7 @@ ht-degree: 0%
 
 >[!NOTE]
 >
->Secure Shell （SSH）を使用してCommerce アプリケーションのリモート環境ログにアクセスする手順については、[ リモート環境へのセキュアな接続](../development/secure-connections.md)を参照してください。
+>Secure Shell （SSH）を使用してCommerce アプリケーションのリモート環境ログにアクセスする手順については、[&#x200B; リモート環境へのセキュアな接続](../development/secure-connections.md)を参照してください。
 
 #### 方法1:grepを使用して検索する
 
@@ -84,7 +84,7 @@ Pro実稼動環境およびステージング環境では、New Relic ログを�
 
 >[!NOTE]
 >
->`/var/log/mail.log` ファイルはNew Relicに書き出されません。 メール配信の問題を確認するには、[SendGrid メールサービス ](../project/sendgrid.md#transactional-email-threshold)を参照し、各web ノードで`mail.log` ファイルを直接確認してください。
+>`/var/log/mail.log` ファイルはNew Relicに書き出されません。 メール配信の問題を確認するには、[SendGrid メールサービス &#x200B;](../project/sendgrid.md#transactional-email-threshold)を参照し、各web ノードで`mail.log` ファイルを直接確認してください。
 
 ### リモート環境のログを表示する
 
@@ -130,7 +130,7 @@ ssh 1.ent-project-environment-id@ssh.region.magento.cloud "cat var/log/cron.log"
 >
 >Pro ステージング環境およびPro実稼動環境では、固定ファイル名のログファイルに対して、自動ログのローテーション、圧縮、削除が有効になります。 各ログファイルタイプには、回転パターンとライフタイムがあります。
 >環境のログのローテーションと圧縮されたログの有効期間の詳細については、`/etc/logrotate.conf`および`/etc/logrotate.d/<various>`を参照してください。
->Pro ステージング環境およびPro実稼動環境の場合、ログローテーション設定の変更を求めるには、[Adobe Commerce サポートチケット ](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)を送信する必要があります。
+>Pro ステージング環境およびPro実稼動環境の場合、ログローテーション設定の変更を求めるには、[Adobe Commerce サポートチケット &#x200B;](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)を送信する必要があります。
 
 >[!TIP]
 >
@@ -164,7 +164,7 @@ Re-deploying environment project-integration-ID
 
 >[!TIP]
 >
->Cloud環境を設定する際に、ビルドとデプロイのアクション用に[ ログベースのSlackとメール通知](../environment/set-up-notifications.md)を設定できます。
+>Cloud環境を設定する際に、ビルドとデプロイのアクション用に[&#x200B; ログベースのSlackとメール通知](../environment/set-up-notifications.md)を設定できます。
 
 次のログは、すべてのCloud プロジェクトに共通の場所を持ちます。
 
@@ -241,7 +241,7 @@ title: The configured state is not ideal
 type: warning
 ```
 
-ほとんどのエラーメッセージには、説明と提案されたアクションが含まれています。 ECE-Tools](../dev-tools/error-reference.md)の[ エラーメッセージ参照を使用して、エラーコードを調べて詳細なガイダンスを得ることができます。 詳しいガイダンスについては、[Adobe Commerce デプロイメントのトラブルシューティング ](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-29640)を参照してください。
+ほとんどのエラーメッセージには、説明と提案されたアクションが含まれています。 ECE-Tools[&#128279;](../dev-tools/error-reference.md)の エラーメッセージ参照を使用して、エラーコードを調べて詳細なガイダンスを得ることができます。 詳しいガイダンスについては、[Adobe Commerce デプロイメントのトラブルシューティング &#x200B;](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-29640)を参照してください。
 
 ## アプリケーションログ
 
@@ -249,8 +249,8 @@ type: warning
 
 | ログファイル | スターターとプロの統合 | 説明 |
 | ------------------- | --------------------------- | ------------------------------------------------- |
-| **ログのデプロイ** | `/var/log/deploy.log` | [ デプロイ フック ](../application/hooks-property.md)のアクティビティ。 |
-| **デプロイ後のログ** | `/var/log/post_deploy.log` | [ デプロイ後のフック ](../application/hooks-property.md)のアクティビティ。 |
+| **ログのデプロイ** | `/var/log/deploy.log` | [&#x200B; デプロイ フック &#x200B;](../application/hooks-property.md)のアクティビティ。 |
+| **デプロイ後のログ** | `/var/log/post_deploy.log` | [&#x200B; デプロイ後のフック &#x200B;](../application/hooks-property.md)のアクティビティ。 |
 | **Cron ログ** | `/var/log/cron.log` | cron ジョブからの出力。 |
 | **Nginx アクセス ログ** | `/var/log/access.log` | Nginxの開始時に、見つからないディレクトリと除外されたファイルタイプに対するHTTP エラーが発生します。 |
 | **Nginx エラーログ** | `/var/log/error.log` | Nginxに関連する設定エラーのデバッグに役立つ起動メッセージ。 |
@@ -279,7 +279,7 @@ Pro ステージング環境および実稼動環境の場合、デプロイ、�
 
 アーカイブされたログファイルは、圧縮前に元のファイルが配置されていたディレクトリに常に保存されます。
 
-[ サポートチケット ](https://experienceleague.adobe.com/home?support-tab=home#support)を送信して、ログの保持期間またはログローテーション設定の変更を要求できます。 保持期間を最大365日まで延長したり、ストレージ クォータを節約するために期間を短縮したり、logrotate設定に追加のログパスを追加したりできます。 これらの変更は、Pro ステージングおよび実稼動クラスターで使用できます。
+[&#x200B; サポートチケット &#x200B;](https://experienceleague.adobe.com/home?support-tab=home#support)を送信して、ログの保持期間またはログローテーション設定の変更を要求できます。 保持期間を最大365日まで延長したり、ストレージ クォータを節約するために期間を短縮したり、logrotate設定に追加のログパスを追加したりできます。 これらの変更は、Pro ステージングおよび実稼動クラスターで使用できます。
 
 例えば、`var/log/mymodule` ディレクトリにログを保存するためのカスタムパスを作成する場合、このパスのログローテーションをリクエストできます。 ただし、現在のインフラストラクチャでは、ログのローテーションを適切に設定するために、Adobeに一貫したファイル名が必要です。 Adobeでは、設定の問題を回避するために、ログ名の一貫性を維持することをお勧めします。
 
@@ -300,7 +300,7 @@ Pro ステージング環境および実稼動環境の場合、デプロイ、�
 - **MySQL スローログ**: `/var/log/mysql/mysql-slow.log`
 - **RabbitMQ ログ**: `/var/log/rabbitmq/rabbit@host1.log`
 
-サービスログは、ログの種類に応じて、異なる期間アーカイブおよび保存されます。 例えば、MySQLのログの有効期間は最も短く、7日後に削除されます。 例外は、実行中のログであるメールログです。 古いエントリは削除され、アーカイブされません。各web ノードの`mail.log`には、そのノードから送信された電子メールのみが含まれます。 [SendGrid メールサービス ](../project/sendgrid.md#transactional-email-threshold)を参照してください。
+サービスログは、ログの種類に応じて、異なる期間アーカイブおよび保存されます。 例えば、MySQLのログの有効期間は最も短く、7日後に削除されます。 例外は、実行中のログであるメールログです。 古いエントリは削除され、アーカイブされません。各web ノードの`mail.log`には、そのノードから送信された電子メールのみが含まれます。 [SendGrid メールサービス &#x200B;](../project/sendgrid.md#transactional-email-threshold)を参照してください。
 
 >[!TIP]
 >
@@ -310,4 +310,4 @@ Pro ステージング環境および実稼動環境の場合、デプロイ、�
 
 Pro実稼動環境およびステージング環境では、プロジェクトに統合された[New Relic ログ管理](../monitor/log-management.md)を使用して、Adobe Commerce on cloud infrastructure プロジェクトに関連付けられたすべてのログから集約されたログデータを管理します。
 
-New Relic Logs アプリケーションは、クラウドインフラストラクチャの実稼動環境とステージング環境でAdobe Commerceをトラブルシューティングおよび監視するための一元化されたログ管理ダッシュボードを提供します。 また、ダッシュボードでは、Fastly CDN、Image Optimization、web アプリケーションファイアウォール（WAF）サービスのログデータへのアクセスも提供されます。 [New Relic サービス ](../monitor/new-relic-service.md)を参照してください。
+New Relic Logs アプリケーションは、クラウドインフラストラクチャの実稼動環境とステージング環境でAdobe Commerceをトラブルシューティングおよび監視するための一元化されたログ管理ダッシュボードを提供します。 また、ダッシュボードでは、Fastly CDN、Image Optimization、web アプリケーションファイアウォール（WAF）サービスのログデータへのアクセスも提供されます。 [New Relic サービス &#x200B;](../monitor/new-relic-service.md)を参照してください。
