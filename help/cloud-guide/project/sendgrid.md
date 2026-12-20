@@ -23,13 +23,11 @@ topic_v2:
     internal-label: Troubleshooting
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 52e52563cfe435f28ab153f737b537ebb476ab92
+source-git-commit: 4297fbcec0f27e1be271f3b8d2d5cd8bf130a180
 workflow-type: tm+mt
-source-wordcount: 1713
+source-wordcount: '1816'
 ht-degree: 0%
-
 ---
-
 # SendGrid メールサービス
 
 SendGrid Simple Mail Transfer Protocol （SMTP）プロキシサービスは、アウトバウンドメール認証とレピュテーション監視サービスを提供し、次の機能をサポートします。
@@ -40,29 +38,29 @@ SendGrid Simple Mail Transfer Protocol （SMTP）プロキシサービスは、�
 * カスタムドメイン登録（Proのみ）
 * スターター環境とPro統合環境用の自動統合。 プロの実稼動環境とステージング環境では、IaaS （Infrastructure as a Service）ハードウェアプロビジョニングプロセス中に手動によるプロビジョニングと設定が必要です
 
-SendGrid SMTP プロキシは、受信メールを受信するための汎用メールサーバーとして使用したり、メールマーケティングキャンペーンで使用したりすることを目的としていません。 多数の顧客（例えば、10,000人以上）にウェルカムメールをインポートして送信する場合は、インポートとメール送信を複数の日に分割します。 この手法は、日々の送信制限を守り、送信者のレピュテーションを守るのに役立ちます。
+SendGrid SMTP プロキシは、受信メールを受信するための汎用メールサーバーとして使用したり、メールマーケティングキャンペーンで使用したりすることを目的としていません。 多数の顧客（例えば、10,000人以上）にウェルカムメールをインポートして送信する場合は、インポートとメール送信を複数の日に分割します。 この手法は、日々の送信制限を維持し、送信者のレピュテーションを保護するのに役立ちます。
 
 >[!TIP]
 >
->配信品質とドメイン検証に関する問題を回避するには、ストア/設定/一般に移動して、管理者で適切なストアメールアドレスを設定していることを確認します。 **[!UICONTROL Use Default]**&#x200B;のチェックを外し、デフォルト値を所有するドメインに置き換える必要があります。 gmail.comやoutlook.comなどのパブリック/共有ドメインのメールサービスは、Sendgridを通じてメールを送信する際に、送信者のメールアドレスとして設定しないでください。
+>配信品質とドメイン検証に関する問題を回避するには、管理者（ストア/設定/一般メニュー）からストアメールアドレスの設定を確認します。 **[!UICONTROL Use Default]**&#x200B;のチェックを外し、デフォルト値を所有するドメインに置き換えます。 gmail.comやoutlook.comなどのパブリックドメインまたは共有ドメインのメールサービスは、Sendgridを通じてメールを送信する際に、送信者のメールアドレスとして設定しないでください。
 
 ## 電子メールを有効または無効にする
 
 Cloud Consoleまたはコマンドラインから、各環境の送信メールを有効または無効にできます。
 
-デフォルトでは、Pro実稼動環境とステージング環境で送信メールが有効になっています。 ただし、[&#x200B; コマンドライン &#x200B;](outgoing-emails.md#enable-emails-in-the-cli)または[Cloud Console](outgoing-emails.md#enable-emails-in-the-cloud-console)を使用して`enable_smtp` プロパティを設定するまで、[!UICONTROL Outgoing emails]は環境設定で無効に表示される場合があります。 統合環境とステージング環境で送信メールを有効にして、Cloud プロジェクトユーザーに2要素認証を送信したり、パスワードリセットのメールを送信したりできます。 [&#x200B; テスト用メールの設定](outgoing-emails.md)を参照してください。
+デフォルトでは、Pro実稼動環境とステージング環境で送信メールが有効になっています。 ただし、[ コマンドライン ](outgoing-emails.md#enable-emails-in-the-cli)または[Cloud Console](outgoing-emails.md#enable-emails-in-the-cloud-console)を使用して`enable_smtp` プロパティを設定するまで、[!UICONTROL Outgoing emails]は環境設定で無効に表示される場合があります。 統合環境とステージング環境で送信メールを有効にして、Cloud プロジェクトユーザーに2要素認証を送信したり、パスワードリセットのメールを送信したりできます。 [ テスト用メールの設定](outgoing-emails.md)を参照してください。
 
-Pro実稼動環境またはステージング環境で送信メールを無効にするか、再度有効にする必要がある場合は、[Adobe Commerce サポートチケット &#x200B;](https://experienceleague.adobe.com/ja/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide)を送信できます。
+Pro実稼動環境またはステージング環境で送信メールを無効にするか、再度有効にする必要がある場合は、[Adobe Commerce サポートチケット ](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide)を送信できます。
 
 >[!TIP]
 >
->[&#x200B; コマンドライン &#x200B;](outgoing-emails.md#enable-emails-in-the-cli)によって[!UICONTROL enable_smtp] プロパティ値を更新すると、[Cloud Console](outgoing-emails.md#enable-emails-in-the-cloud-console)でこの環境の[!UICONTROL Enable outgoing emails]設定値も変更されます。
+>[ コマンドライン ](outgoing-emails.md#enable-emails-in-the-cli)によって[!UICONTROL enable_smtp] プロパティ値を更新すると、[Cloud Console](outgoing-emails.md#enable-emails-in-the-cloud-console)でこの環境の[!UICONTROL Enable outgoing emails]設定値も変更されます。
 
 ## SendGrid ダッシュボード
 
 すべてのクラウドプロジェクトは中央アカウントで管理されるため、SendGrid ダッシュボードにアクセスできるのはサポートのみです。 SendGridにはサブアカウント制限機能がありません。
 
-アクティビティログで配信ステータスまたはバウンス済み、拒否またはブロックされたメールアドレスのリストを確認するには、[Adobe Commerce サポートチケットを送信します](https://experienceleague.adobe.com/ja/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)。 サポート チーム **は、30日を超えるアクティビティ ログを取得できません。**
+アクティビティログで配信ステータスまたはバウンス済み、拒否またはブロックされたメールアドレスのリストを確認するには、[Adobe Commerce サポートチケットを送信します](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)。 サポート チーム **は、30日を超えるアクティビティ ログを取得できません。**
 
 可能であれば、次の情報をリクエストに含めます。
 
@@ -70,13 +68,13 @@ Pro実稼動環境またはステージング環境で送信メールを無効�
 * 当該期間（過去30日以内のみ）
 * メールの件名
 
-メール配信の設定をより適切に管理するには、独自の[SMTP サーバーまたはメール配信サービスプロバイダー](https://experienceleague.adobe.com/ja/docs/commerce-admin/systems/communications/email-communications)を使用してください。 また、独自のSendGrid サービスにサインアップして、Cloud サービススタックを詳細に追跡することもできます。
+メール配信の設定をより効果的に管理するには、独自の[SMTP サーバーまたはメール配信サービスプロバイダー](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/communications/email-communications)を使用します。 Cloud Service スタックを詳しくフォローするには、独自のSendGrid サービスアカウントにサインアップすることもできます。
 
 >[!IMPORTANT]
 >
->自分のSendGrid アカウントを使用している場合、Adobeを通じてSendGrid サポートを受け取ることができなくなります。
+>ご自身のSendGrid アカウントを使用する場合は、Adobe サポートを通じてではなく、SendGridを通じて個別に管理し、問題を直接処理する必要があります。
 >
->独自のSendGrid サービスを有効にしたり、既存のAPI キーを更新したりするには、[Adobe Commerce サポートチケット &#x200B;](https://experienceleague.adobe.com/ja/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)を送信し、SendGrid アカウントのAPI キーを含めてください。
+>独自のSendGrid サービスを有効にしたり、既存のAPI キーを更新したりするには、[Adobe Commerce サポートチケット ](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)を送信し、SendGrid アカウントのAPI キーを含めてください。
 
 ## DomainKeys Identified Mail （DKIM）
 
@@ -88,20 +86,20 @@ DKIMは、インターネットサービスプロバイダー（ISP）が、フ�
 >
 >このため、スターター環境から送信されたトランザクションメールは、完全に認証できないため、スパムとしてマークされる可能性が高くなります。  Pro環境では、DKIMを有効にすると送信ドメインが認証されるため、メールの配信品質が大幅に向上し、メッセージがスパムとしてフィルタリングされる可能性が低くなります。
 >
->メッセージ配信率を向上させるには、StarterからProにアップグレードするか、独自のSMTP サーバーまたはメール配信サービスプロバイダーを使用します。 _管理者システムガイド_&#x200B;の「[&#x200B; メール接続の設定](https://experienceleague.adobe.com/ja/docs/commerce-admin/systems/communications/email-communications)」を参照してください。
+>メッセージ配信率を向上させるには、StarterからProにアップグレードするか、独自のSMTP サーバーまたはメール配信サービスプロバイダーを使用します。 _管理者システムガイド_&#x200B;の「[ メール接続の設定](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/communications/email-communications)」を参照してください。
 
 ### 送信者とドメインの認証
 
-SendGridがPro実稼動環境またはステージング環境からトランザクションメールを送信するには、3つのSendGrid サブドメイン DNS エントリを含めるようにDNS設定を構成する必要があります。 各SendGrid アカウントには、送信メールの認証に使用される一意の`TXT` レコードが割り当てられます。
+SendGridがPro実稼動環境またはステージング環境からトランザクションメールを送信できるようにするには、3つのSendGrid サブドメイン DNS エントリを含めるようにDNS設定を設定します。 各SendGrid アカウントには、送信メールの認証に使用される一意の`TXT` レコードが割り当てられます。
 
 >[!TIP]
 >
->**[!UICONTROL Sストア電子メールアドレス]**&#x200B;を&#x200B;**[!UICONTROL Stores > Configuration > General > Store Email Addresses]**&#x200B;の適切なドメインで設定していることを確認してください。 ドメイン認証は、送信者の電子メールアドレスに対して実行されます。 デフォルト設定（`example.com`）が設定されている場合、`example.com`からのメールはSendgridによってブロックされます。
+>**[!UICONTROLSストア電子メールアドレス]**&#x200B;を&#x200B;**[!UICONTROL Stores > Configuration > General > Store Email Addresses]**&#x200B;の適切なドメインで設定していることを確認してください。 ドメイン認証は、送信者の電子メールアドレスに対して実行されます。 デフォルト設定（`example.com`）が設定されている場合、Sendgridは`example.com`からのメールをブロックします。
 
 **ドメイン認証を有効にするには**:
 
-1. [&#x200B; サポートチケット &#x200B;](https://experienceleague.adobe.com/ja/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)を送信して、特定のドメイン（**Pro ステージングおよび実稼動環境のみ**）に対するDKIMの有効化をリクエストします。
-1. サポートチケットに記載されている`TXT`および`CNAME`件のレコードを使用して、DNS設定を更新します。
+1. 特定のドメイン（**Pro ステージング環境および実稼動環境のみ**）に対してDKIMの有効化をリクエストするには、[ サポートチケット ](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)を送信します。
+1. 次に、サポートチケットで提供された`TXT`および`CNAME`件のレコードを使用して、DNS設定を更新します。
 
 **アカウント ID**&#x200B;の`TXT` レコードの例：
 
@@ -137,7 +135,7 @@ me12345.mydomain.com | TXT | v=spf1 include:sendgrid.net ~all
 m1._mydomain.com | TXT | k=rsa; t=s; p=<public-key>
 ```
 
-ドメイン認証が設定されると、SendGridはセキュリティポリシーフレームワーク（SPF）とDKIM レコードを自動的に処理します。 SendGridが`CNAME` レコードを提供してDNS レコードに追加すると、SPF レコードを手動で管理することなく、専用IP アドレスを追加したり、その他のアカウントを更新したりできます。 [自動セキュリティとDKIM署名](https://docs.sendgrid.com/ui/account-and-settings/dkim-records#automated-security-and-your-dkim-signature)を参照してください。
+ドメイン認証が設定されると、SendGridはセキュリティポリシーフレームワーク（SPF）とDKIM レコードを自動的に処理します。 SendGridが`CNAME` レコードを提供してDNS レコードに追加すると、SPF レコードを手動で管理することなく、専用IP アドレスを追加したり、その他のアカウントを更新したりできます。 [自動セキュリティとDKIM署名](https://www.twilio.com:443/docs/sendgrid/ui/account-and-settings/dkim-records#automated-security-and-your-dkim-signature)を参照してください。
 
 DNS設定をテストするには：
 
@@ -151,36 +149,40 @@ dig CNAME s2._domainkey.domain_name
 
 トランザクションメールのしきい値とは、特定の期間内にPro環境から送信できるトランザクションメールメッセージの数を指します。例えば、実稼動以外の環境では、1か月あたり12,000通のメールが送信されます。 しきい値は、迷惑メールの送信や、電子メールのレピュテーションが損なわれる可能性から保護するように設計されています。
 
-送信者のレピュテーションスコアが95%を超えている限り、本番環境で送信できるメールの数に制限はありません。 レピュテーションは、バウンスされた電子メールの数または拒否された電子メールの数、およびDNS ベースのスパムレジストリがドメインに潜在的なスパムソースとしてフラグを立てたかどうかに影響されます。 _Commerce サポート ナレッジベース_&#x200B;の「[&#128279;](https://experienceleague.adobe.com/ja/docs/experience-cloud-kcs/kbarticles/ka-25701) Adobe CommerceでSendGrid クレジットを超えた場合に送信されない電子メール」を参照してください。
+メール送信のレピュテーションスコアが95%以上であれば、実稼動環境で送信できるメールの数に制限はありません。 バウンスまたは拒否された電子メールの数、およびDNS ベースのスパムレジストリが潜在的なスパムソースとしてドメインにフラグを立てたかどうかがスコアに影響します。 _Commerce サポート ナレッジベース_&#x200B;の「](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-25701) Adobe CommerceでSendGrid クレジットを超えた場合に送信されない電子メール」を参照してください。[
+
+各web ノードは、そのノードから送信されたメールのみを独自の`/var/log/mail.log` ファイルに書き込みます。 ファイルはノード間で集計されないため、New Relicに書き出すことができません。そのため、各web ノードで`mail.log` ファイルを直接確認する必要があります。
 
 **最大クレジット数が**&#x200B;を超えているかどうかを確認するには：
 
 1. ローカル ワークステーションで、プロジェクト ディレクトリに移動します。
 
-1. SSHを使用してリモート環境にログインします。
+1. SSHを使用して、環境内の各web ノードに接続します。
+
+   次のコマンドを使用して、各ノードのSSH URLを一覧表示し、各ノードに接続します。 `--instance` オプションを使用して、特定のノードを選択することもできます。 Cloud CLI リファレンスの[`environment:ssh`](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/dev-tools/cloud-cli/cloud-cli-reference#environmentssh)を参照してください。
 
    ```bash
-   magento-cloud ssh
+   magento-cloud ssh --all
    ```
 
-1. `/var/log/mail.log`で`authentication failed : Maxium credits exceeded`個のエントリを確認してください。
+1. 各web ノードで、`/var/log/mail.log` ファイルで`authentication failed : Maximum credits exceeded` エントリを確認します。
 
-   `authentication failed`件のログエントリが表示され、**電子メール送信レピュテーション**&#x200B;が95以上の場合、[Adobe Commerce サポートチケット &#x200B;](https://experienceleague.adobe.com/ja/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)を送信してクレジット割り当ての引き上げをリクエストできます。
+   `authentication failed`件のログエントリが表示され、電子メールの送信レピュテーションスコアが95%以上の場合、[Adobe Commerce サポートチケット ](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#support-case)を送信してクレジット割り当ての引き上げをリクエストします。
 
->[!NOTE]
+>[!IMPORTANT]
 >
->`var/log/mail.log` ファイルは&#x200B;*実行ログ*&#x200B;です。 新しいエントリが追加されると、古いエントリは時間の経過とともにファイルから削除されます。 最新のログアクティビティのみがログに記録されます。 古いログエントリは、mail.logから削除するとアーカイブまたは保持されません。
+>`/var/log/mail.log` ファイルは&#x200B;*実行中のログ*&#x200B;で、過去24時間のメールアクティビティを保持していません。 新しいエントリが追加されると、古いエントリはファイルから削除され、アーカイブまたは保持されません。 誰かが電子メールの欠落または未配信を報告したら、各web ノードの`mail.log` ファイルを確認します。 `mail.log` ファイルをNew Relicに書き出すことはできません。
 
 ### メール送信のレピュテーション
 
-メール送信のレピュテーションとは、メールメッセージを送信する企業にインターネットサービスプロバイダー（ISP）によって割り当てられたスコアのことです。 スコアが高いほど、ISPが受信者の受信トレイにメッセージを配信する可能性が高くなります。 スコアが一定レベルを下回った場合、ISPはメッセージを受信者のスパムフォルダーに振り分けたり、メッセージを完全に拒否したりします。 レピュテーションスコアは、IP アドレスの30日間平均が他のIP アドレスに対してランク付けされること、迷惑メール苦情率など、いくつかの要因によって決まります。 [電子メールのレピュテーションを確認する8つの方法](https://sendgrid.com/en-us/blog/5-ways-check-sending-reputation)を参照してください。
+メール送信のレピュテーションとは、メールメッセージを送信する企業にインターネットサービスプロバイダー（ISP）によって割り当てられたスコアのことです。 スコアが高いほど、ISPが受信者の受信トレイにメッセージを配信する可能性が高くなります。 スコアが一定レベルを下回った場合、ISPはメッセージを受信者の迷惑メールフォルダーに振り分けたり、メッセージを完全に拒否したりします。 IP アドレスの30日間の平均が、他のIP アドレスに対するランク付けやスパム苦情率などの要因によって、レピュテーションスコアが決定されます。 [電子メールのレピュテーションを確認する8つの方法](https://www.twilio.com/en-us/blog/insights/5-ways-check-sending-reputation)を参照してください。
 
 ### メール抑制リスト
 
-メール抑制リストとは、送信したメールのレピュテーションと配信率が低下する場合に、そのメールを送信しない受信者のリストのことです。 CAN-SPAM法では、メール送信者が、メールを登録解除または迷惑メールとしてマークした受信者をオプトアウトする方法を有していることを確認するために必要です。 抑制リストには、バウンス、ブロック、無効なメールも収集されます。
+メール抑制リストは、リストされたアドレスへの配信をブロックし、送信者の評判と配信品質を保護するのに役立ちます。 SendGridは、送信メールを送信する際にリストを適用しますが、顧客登録時に受信者ドメインを検証または制限しません。 Adobe Commerceには、お客様が特定のドメインのメールアドレスを使用してアカウントを作成できないようにする機能が組み込まれていないため、登録プロセスでカスタム検証が必要です。
 
-メールが迷惑メールフォルダーに送信されないようにするには、Sendgridのベストプラクティスの記事「[電子メールが迷惑メールに振り分けられる理由は？](https://sendgrid.com/en-us/blog/10-tips-to-keep-email-out-of-the-spam-folder)」に従ってください。
+電子メールが迷惑メールフォルダーに送信されないようにするには、Sendgridのベストプラクティスの記事「[電子メールが迷惑メールに振り分けられる理由](https://www.twilio.com/en-us/blog/insights/10-tips-to-keep-email-out-of-the-spam-folder)」に従ってください。
 
-一部の受信者がメールを受信していない場合は、[Adobe Commerce サポートチケットを送信して、抑制リストのレビューをリクエストし、必要に応じて受信者を削除できます](https://experienceleague.adobe.com/ja/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)。
+一部の受信者がメールを受信していない場合は、[Adobe Commerce サポートチケットを送信して、抑制リストのレビューをリクエストし、必要に応じて受信者を削除できます](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)。
 
-詳細については、[抑制リストとは何ですか？](https://sendgrid.com/en-us/blog/what-is-a-suppression-list)を参照してください
+詳細については、[抑制リストとは何ですか？](https://www.twilio.com/en-us/blog/insights/what-is-a-suppression-list)を参照してください
