@@ -22,13 +22,11 @@ topic_v2:
     internal-label: Troubleshooting
   - id: cdd65e7e-8839-44a2-bc21-0e03623b5dd1
     internal-label: Optimization
-source-git-commit: 50c653aa6f78056f3fa8fe300fd224693a4460b0
+source-git-commit: 255d7af6644aa5fbcba2109a08e82656896609c1
 workflow-type: tm+mt
-source-wordcount: 1371
+source-wordcount: '1432'
 ht-degree: 0%
-
 ---
-
 # ログの表示と管理
 
 クラウドインフラストラクチャプロジェクト上のAdobe Commerceのログは、[&#x200B; フックのビルドとデプロイ &#x200B;](../application/hooks-property.md)、クラウドサービス、Adobe Commerce アプリケーションに関する問題のトラブルシューティングに役立ちます。
@@ -83,6 +81,10 @@ magento-cloud ssh -e <environment-ID> "find /var/log -name '*.gz' -exec zgrep '4
 #### 方法3:New Relicを使用する（Pro環境）
 
 Pro実稼動環境およびステージング環境では、New Relic ログを使用して特定のエラーレコードを検索します。 詳しくは、[New Relic ログ管理](../monitor/log-management.md)を参照してください。
+
+>[!NOTE]
+>
+>`/var/log/mail.log` ファイルはNew Relicに書き出されません。 メール配信の問題を確認するには、[SendGrid メールサービス &#x200B;](../project/sendgrid.md#transactional-email-threshold)を参照し、各web ノードで`mail.log` ファイルを直接確認してください。
 
 ### リモート環境のログを表示する
 
@@ -298,7 +300,7 @@ Pro ステージング環境および実稼動環境の場合、デプロイ、�
 - **MySQL スローログ**: `/var/log/mysql/mysql-slow.log`
 - **RabbitMQ ログ**: `/var/log/rabbitmq/rabbit@host1.log`
 
-サービスログは、ログの種類に応じて、異なる期間アーカイブおよび保存されます。 例えば、MySQLのログの有効期間は最も短く、7日後に削除されます。
+サービスログは、ログの種類に応じて、異なる期間アーカイブおよび保存されます。 例えば、MySQLのログの有効期間は最も短く、7日後に削除されます。 例外は、実行中のログであるメールログです。 古いエントリは削除され、アーカイブされません。各web ノードの`mail.log`には、そのノードから送信された電子メールのみが含まれます。 [SendGrid メールサービス &#x200B;](../project/sendgrid.md#transactional-email-threshold)を参照してください。
 
 >[!TIP]
 >
